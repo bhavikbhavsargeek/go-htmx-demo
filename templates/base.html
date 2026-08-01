@@ -1,0 +1,74 @@
+{{define "base"}}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+Go + HTMX Demo
+</title>
+
+
+<script src="https://unpkg.com/htmx.org@2.0.7"></script>
+
+
+<style>
+
+body {
+    font-family: Arial;
+    margin:40px;
+}
+
+
+.card {
+
+    border:1px solid #888;
+    padding:15px;
+    margin:10px;
+
+}
+
+
+button {
+
+    padding:8px 15px;
+
+    cursor:pointer;
+
+}
+
+.htmx-indicator {
+    display:none;
+}
+
+.htmx-request .htmx-indicator {
+    display:inline;
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<h1>
+🚀 Go + HTMX Demo
+</h1>
+
+
+<hr>
+
+
+{{template "content" .}}
+
+
+</body>
+
+</html>
+
+{{end}}

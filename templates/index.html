@@ -1,0 +1,74 @@
+{{define "content"}}
+
+<button
+hx-get="/time"
+hx-target="#time-box"
+hx-swap="innerHTML">
+
+Show Server Time
+</button>
+
+<div id="time-box"></div>
+
+<hr>
+
+<h2>Register User</h2>
+
+<form
+    hx-post="/register"
+    hx-target="#result"
+    hx-swap="innerHTML">
+
+    <label>Name</label>
+
+    <br><br>
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Enter name">
+
+    <br><br>
+
+    <label>Email</label>
+
+    <br><br>
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Enter email">
+
+    <br><br>
+
+    <button>
+        Register
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Users</h2>
+
+<button
+hx-get="/users"
+hx-target="#result"
+hx-swap="innerHTML"
+hx-indicator="#loading"
+>
+Load Users
+</button>
+<span id="loading" style="display:none;">
+    Loading users...
+</span>
+<hr>
+
+<div id="result">
+
+    Results will appear here...
+
+</div>
+
+
+{{end}}

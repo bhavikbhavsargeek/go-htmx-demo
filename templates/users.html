@@ -1,0 +1,38 @@
+{{define "content"}}
+<h2>User List</h2>
+
+{{range .}}
+
+<div class="card">
+
+    <p>
+        <strong>ID:</strong> {{.ID}}
+    </p>
+
+    <p>
+        <strong>Name:</strong> {{.Name}}
+    </p>
+
+    <p>
+        <strong>Email:</strong> {{.Email}}
+    </p>
+    <button
+    hx-get="/edit?id={{.ID}}"
+    hx-target="#result"
+    hx-swap="innerHTML">
+    Edit
+    </button>
+
+    <button
+hx-delete="/delete?id={{.ID}}"
+hx-target="closest .card"
+hx-swap="outerHTML">
+
+Delete
+
+</button>
+</div>
+
+{{end}}
+
+{{end}}
